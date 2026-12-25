@@ -3,27 +3,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Link Checker 链接检查</title>
 <style>
-  body { font: 22px/1.6 Arial, sans-serif; max-width: 520px; margin: auto; padding: 16px; }
+  body { font: 18px/1.35 Arial, sans-serif; max-width: 520px; margin: auto; padding: 8px 12px; }
+  h1 { font-size: 24px; margin: 0; text-align: center; }
+  p { margin: 8px 0; }
   textarea, button { width: 100%; box-sizing: border-box; font: inherit;
-                     padding: 14px; border-radius: 12px; margin-top: 10px; }
-  #result { white-space: pre-line; padding: 16px; border-radius: 12px; overflow-wrap: anywhere; }
-  h1 { font-size: 28px; margin: 0; }
-  #result { margin: 8px 0 0; }
+                     padding: 10px; border-radius: 10px; }
+  textarea { resize: none; }
+  button { font-size: 20px; margin-top: 8px; }
+  #result { white-space: pre-line; padding: 10px; border-radius: 10px; overflow-wrap: anywhere; }
   .red { background: #ffd7d5; }
   .yellow { background: #fff1c2; }
 </style>
 
 <h1>Link Checker 链接检查</h1>
 <div id="form">
-<p>Paste the link or the whole message.<br>把链接或整条信息贴在这里。</p>
-<textarea id="link" rows="4"></textarea>
+<p>Paste the link or message 把链接或信息贴在这里</p>
+<textarea id="link" rows="2"></textarea>
 <button id="check">🔍 Check 检查</button>
 </div>
 <p id="result" hidden></p>
 <button id="again" hidden>🔄 Check another 再查一个</button>
-<p>🛑 <b>Never share your OTP, TAC or password.<br>绝对不要告诉别人 OTP、TAC 或密码。</b></p>
-<p>❓ Not sure? Don't tap. Ask your family.<br>不确定就别点，先问家人。</p>
-<p>📞 Sent money to a scammer? Call <a href="tel:997">997</a> now.<br>钱被骗走了？马上打 997。</p>
+<p>🛑 <b>Never share OTP, TAC or password.<br>别告诉任何人 OTP、TAC 或密码。</b></p>
+<p>❓ Not sure? Ask family first.<br>不确定就先问家人。</p>
+<p>📞 Money taken? Call <a href="tel:997">997</a> now.<br>钱被骗走？马上打 997。</p>
 
 <script>
 const $ = id => document.getElementById(id);
