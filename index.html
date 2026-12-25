@@ -24,6 +24,8 @@ document.getElementById("check").onclick = () => {
   if (url.protocol === "http:")
     warnings.push("Not encrypted (http). 连接没有加密。");
   // Add more checks here
+  if (url.username)
+    warnings.push("Has '@' to disguise the real website. 用 @ 伪装真正的网站。");
 
   result.textContent = "Website 网站: " + url.hostname + "\n\n" +
     (warnings.length ? "⚠️ " + warnings.join("\n⚠️ ")
