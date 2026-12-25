@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Checker 链接检查</title>
+<body style="font:22px Arial; max-width:520px; margin:auto; padding:16px">
+<h1>Link Checker 链接检查</h1>
+<input id="link" placeholder="Paste link 粘贴链接"
+  style="width:100%; box-sizing:border-box; font-size:22px; padding:12px">
+<button id="check" style="font-size:22px; padding:12px; margin-top:10px">
+  Check 检查</button>
+<p id="result" style="white-space:pre-line"></p>
+<script>
+document.getElementById("check").onclick = () => {
+  const text = document.getElementById("link").value.trim();
+  const result = document.getElementById("result");
+  let url;
+  try {
+    url = new URL(text.includes("://") ? text : "https://" + text);
+  } catch {
+    result.textContent = "That is not a link. 这不是链接。";
+    return;
+  }
+  const warnings = [];
+  if (url.protocol === "http:")
+    warnings.push("Not encrypted (http). 连接没有加密。");
+  // Add more checks here
+
+  result.textContent = "Website 网站: " + url.hostname + "\n\n" +
+    (warnings.length ? "⚠️ " + warnings.join("\n⚠️ ")
+      : "No warning signs found, but it may still be a scam.\n" +
+        "没发现可疑特征，但仍可能是诈骗。");
+};
+</script>
