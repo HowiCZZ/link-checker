@@ -26,6 +26,8 @@ document.getElementById("check").onclick = () => {
   // Add more checks here
   if (url.username)
     warnings.push("Has '@' to disguise the real website. 用 @ 伪装真正的网站。");
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(url.hostname))
+    warnings.push("Uses numbers instead of a website name. 网址是数字，不是网站名称。");
 
   result.textContent = "Website 网站: " + url.hostname + "\n\n" +
     (warnings.length ? "⚠️ " + warnings.join("\n⚠️ ")
