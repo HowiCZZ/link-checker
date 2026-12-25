@@ -7,16 +7,20 @@
   textarea, button { width: 100%; box-sizing: border-box; font: inherit;
                      padding: 14px; border-radius: 12px; margin-top: 10px; }
   #result { white-space: pre-line; padding: 16px; border-radius: 12px; overflow-wrap: anywhere; }
+  h1 { font-size: 28px; margin: 0; }
+  #result { margin: 8px 0 0; }
   .red { background: #ffd7d5; }
   .yellow { background: #fff1c2; }
 </style>
 
 <h1>Link Checker 链接检查</h1>
+<div id="form">
 <p>Paste the link or the whole message.<br>把链接或整条信息贴在这里。</p>
 <textarea id="link" rows="4"></textarea>
 <button id="check">🔍 Check 检查</button>
-<button id="clear">Clear 清除</button>
-<p id="result"></p>
+</div>
+<p id="result" hidden></p>
+<button id="again" hidden>🔄 Check another 再查一个</button>
 <p>🛑 <b>Never share your OTP, TAC or password.<br>绝对不要告诉别人 OTP、TAC 或密码。</b></p>
 <p>❓ Not sure? Don't tap. Ask your family.<br>不确定就别点，先问家人。</p>
 <p>📞 Sent money to a scammer? Call <a href="tel:997">997</a> now.<br>钱被骗走了？马上打 997。</p>
@@ -56,6 +60,9 @@ function analyse(input) {
 $("check").onclick = () => {
   const r = analyse($("link").value.trim());
   const box = $("result");
+  $("form").hidden = true;
+  box.hidden = $("again").hidden = false;
+  window.scrollTo(0, 0);
   if (!r) {
     box.className = "";
     box.textContent = "No link found. A message without a link can still be a scam.\n没有找到链接。没有链接的信息也可能是诈骗。";
@@ -70,7 +77,10 @@ $("check").onclick = () => {
     (all.length ? "\n\n• " + all.join("\n• ") : "");
 };
 
-$("clear").onclick = () => {
-  $("link").value = $("result").textContent = $("result").className = "";
+$("again").onclick = () => {
+  $("link").value = "";
+  $("form").hidden = false;
+  $("result").hidden = $("again").hidden = true;
+  window.scrollTo(0, 0);
 };
 </script>
